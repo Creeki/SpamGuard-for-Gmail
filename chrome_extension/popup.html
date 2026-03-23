@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Spam Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="icon.png" alt="Spam Tracker Icon" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+      </div>
+      <div>
+        <h1>Spam Tracker</h1>
+        <p class="subtitle">Hunt down cloud tracking links</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="action-section" id="actionSection">
+        <div class="settings-row" style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; border: 1px solid var(--border);">
+          <label for="daysSelect" style="color: var(--text-muted); font-size: 0.9rem;">Scan history:</label>
+          <select id="daysSelect" style="background: var(--surface); color: var(--text-main); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; outline: none; font-family: inherit; font-size: 0.9rem; cursor: pointer;">
+            <option value="1">Past 24 hours</option>
+            <option value="7" selected>Past 7 days</option>
+            <option value="30">Past 30 days</option>
+            <option value="0">All time (Unlimited)</option>
+          </select>
+        </div>
+        <button id="analyzeBtn" class="primary-btn">
+          <span>Start Scan</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <p class="hint">Scans emails from the last 7 days</p>
+      </div>
+
+      <div id="statusArea" class="status-area hidden">
+        <div class="loader"></div>
+        <p id="statusText">Initializing...</p>
+        <div class="progress-bar-container">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="resultsArea" class="results-area hidden">
+        <!-- Results injected here -->
+      </div>
+      
+      <div id="errorArea" class="error-area hidden">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <p id="errorText">An error occurred.</p>
+        <button id="retryBtn" class="secondary-btn">Retry</button>
+      </div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

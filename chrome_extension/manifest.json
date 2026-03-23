@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Advanced Spam Tracker",
+  "version": "1.0",
+  "description": "Locally scans your Gmail for base64 tracking payloads in advanced spam and quarantines them.",
+  "permissions": [
+    "identity"
+  ],
+  "host_permissions": [
+    "https://gmail.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Spam Tracker",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "oauth2": {
+    "client_id": "YOUR_OAUTH_CLIENT_ID_HERE.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.modify"
+    ]
+  }
+}
